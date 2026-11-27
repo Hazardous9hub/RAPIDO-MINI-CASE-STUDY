@@ -27,5 +27,6 @@ GROUP BY user_id
 )
 SELECT 
   user_id,
-  MAX(vehicle_type_count
-FROM veh_counts;
+  vehicle_type_count
+FROM veh_counts
+WHERE vehicle_type_count = (SELECT MAX(vehicle_type_count) FROM veh_counts);
